@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasta kurası</title>
+<meta name="claude:search" content="Beş arkadaş için piksel sanatı tarzında, Türkçe ve ortak bir pasta dilimi kurası. Herkes linkten kendi karakterini seçip piksel pastadan bir dilim alır ve kimin dilimini yapacağını gizlice öğrenir; alınan dilimler bulanıklaşır, kimseye kendisi çıkmaz. Mor gece gökyüzü ve retro oyun ekranı görünümünde; herkes çekince eşleşmeler açılır ve mumlar üflenir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a1050;--grid:#45207a;--ink:#fff4fb;--dark:#1e0f33;--pink:#ff7eb6;--mint:#6fdc8c;--lemon:#ffd23f;--lav:#b49bff;--sky:#4fa3ff;--panel:#f3e9ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",ui-monospace,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img.px,canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--lemon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 16px 48px;min-height:100%}
+header{text-align:center;margin-bottom:18px}
+.title{display:flex;flex-direction:column;align-items:center;gap:6px}
+.row{display:flex;gap:4px;justify-content:center}
+.lt{display:inline-grid;place-items:center;width:46px;height:50px;font-size:34px;font-weight:700;color:var(--dark);border:4px solid var(--dark);box-shadow:4px 4px 0 var(--dark);line-height:1}
+.lt:nth-child(odd){transform:rotate(-4deg)}.lt:nth-child(even){transform:rotate(3deg) translateY(2px)}
+.sub{margin:12px 0 0;color:#e7d6ff;font-size:15px}
+.num{font-family:VT323,ui-monospace,monospace;font-size:1.35em;line-height:1}
+.bunt{position:relative;z-index:1;height:30px;background-repeat:repeat-x;background-size:auto 30px;image-rendering:pixelated}
+.marq{position:relative;z-index:1;overflow:hidden;background:#7c6cf0;border-block:4px solid var(--dark);color:#fff4fb;font-weight:700;white-space:nowrap;padding:5px 0;margin:14px -16px 18px}
+.marq div{display:inline-block;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ground{position:relative;z-index:1;height:40px;background-repeat:repeat-x;background-size:auto 40px;image-rendering:pixelated}
+.foot{position:relative;z-index:1;background:#6b4426;color:#fff4fb;text-align:center;font-size:14px;padding:8px 16px 18px;margin:0}
+.ready{font-size:26px;font-weight:700;text-align:center;color:#9b3a74;margin:4px 0 8px!important}.wait{text-align:center;font-weight:600}
+@media(max-width:380px){.lt{width:40px;height:44px;font-size:28px}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="bunt" id="bunt" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="title" aria-label="Pasta kurası">
+    <div class="row" id="t1"></div>
+    <div class="row" id="t2"></div>
+  </div>
+  <p class="sub">Eskişehir buluşması · 7 Ocak</p>
+<div class="marq" aria-hidden="true"><div>PASTA KURASI ★ 7 OCAK ★ ESKİŞEHİR ★ BEŞ DİLİM BEŞ DİVA ★ PASTA KURASI ★ 7 OCAK ★ ESKİŞEHİR ★ BEŞ DİLİM BEŞ DİVA ★ PASTA KURASI ★ 7 OCAK ★ ESKİŞEHİR ★ BEŞ DİLİM BEŞ DİVA ★ PASTA KURASI ★ 7 OCAK ★ ESKİŞEHİR ★ BEŞ DİLİM BEŞ DİVA ★ </div></div>
+</header>
+
+<style>
+.panel{position:relative;background:var(--panel);color:var(--dark);border:4px solid var(--dark);box-shadow:6px 6px 0 var(--dark);padding:46px 16px 18px;margin-bottom:18px}
+.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:26px;background:var(--pink) linear-gradient(90deg,#fff4fb 0 10px,#0000 10px 16px,#fff4fb 16px 26px,#0000 26px 32px,#fff4fb 32px 42px,#0000 42px) no-repeat 8px 7px/42px 10px;border-bottom:4px solid var(--dark)}
+.panel::after{content:"pasta_kurasi.exe";position:absolute;top:2px;right:10px;font-size:13px;font-weight:700;color:var(--dark)}
+.dlg .panel::after{content:"uyarı.exe"}
+.count{text-align:center;background:#fff;border:3px solid var(--dark);padding:6px 8px;margin:8px 0 6px;font-weight:600}
+.parade figcaption small,.card .bdx{display:block;font-size:12px;font-weight:400;color:#6b4f8f}
+.bdl{margin:-8px 0 12px!important;font-weight:600;color:#6b4f8f}
+.panel h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.panel p{margin:0 0 12px}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--ink);margin:0 2px 10px;font-size:15px}
+.hearts{display:flex;gap:4px}.hearts img{width:21px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 18px;margin-top:12px;background:var(--pink);color:var(--dark);border:4px solid var(--dark);box-shadow:0 6px 0 var(--dark);font-size:19px;font-weight:700;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--dark)}
+.btn.alt{background:#fff}.btn.y{background:var(--lemon)}.btn.m{background:var(--mint)}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;display:block;margin:16px auto 0;min-height:44px;font-size:15px}
+.note{font-size:13px;color:#e7d6ff;text-align:center;margin-top:14px}
+.parade{display:flex;justify-content:space-around;align-items:flex-end;padding:8px 0 4px;margin:6px 0 4px;background:linear-gradient(#0000 70%,#c9b2ff 70%);border-bottom:4px solid var(--dark)}
+.parade figure{margin:0;text-align:center;animation:bob 1s steps(2) infinite}
+.parade figure:nth-child(2){animation-delay:.2s}.parade figure:nth-child(3){animation-delay:.4s}.parade figure:nth-child(4){animation-delay:.6s}.parade figure:nth-child(5){animation-delay:.8s}
+.parade img{width:min(15vw,72px);display:block;margin:0 auto}
+.parade figcaption{font-size:13px;font-weight:700;margin-top:2px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{background:#fff;border:4px solid var(--dark);box-shadow:4px 4px 0 var(--dark);padding:10px 4px 8px;text-align:center;min-height:44px;position:relative}
+.card img{width:64px;display:block;margin:0 auto 4px}
+.card b{display:block;font-size:16px}
+.card small{font-size:13px;display:block}
+.card.done{background:#d9cdea;opacity:.75}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--dark)}
+.cakebox{display:grid;place-items:center;padding:6px 0}
+#cake{width:min(86vw,360px);aspect-ratio:64/68;touch-action:manipulation;cursor:pointer}
+.reveal{text-align:center;overflow:hidden}
+.reveal .big{font-size:22px;margin:0}
+.fly{position:relative;height:140px;margin:10px -16px 6px;display:flex;align-items:center;justify-content:center}
+.trail{position:absolute;left:0;top:50%;height:44px;width:58%;transform:translateY(-50%);animation:trail .7s steps(6) both}
+.fly img{position:relative;width:120px;animation:pop .7s steps(6) both}
+@keyframes trail{from{width:0}}
+@keyframes pop{from{transform:translateX(-140%)}}
+.who{font-size:30px;font-weight:700;line-height:1.1;margin:4px 0 14px}
+.hint{background:#fff;border:3px dashed var(--dark);padding:10px 12px;margin-top:10px;text-align:left}
+.hint b{display:block;font-size:14px;color:#9b3a74}
+.pairs{display:grid;gap:10px}
+.pair{display:grid;grid-template-columns:48px 24px 48px minmax(0,1fr);align-items:center;gap:6px;background:#fff;border:4px solid var(--dark);padding:6px 10px}
+.pair img{width:48px}
+.pair span{font-size:15px}
+.chip{display:inline-block;width:14px;height:14px;border:2px solid var(--dark);vertical-align:-2px;margin-right:4px}
+.candles{display:flex;justify-content:space-around;align-items:flex-end;height:150px;padding:0 8px;background:linear-gradient(#0000 78%,#ff9ccf 78%,#ff9ccf 88%,#fff4fb 88%);border-bottom:4px solid var(--dark)}
+.cd{background:none;border:0;padding:0;width:56px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.fl{width:14px;height:22px;background:var(--lemon);box-shadow:inset 0 -8px 0 #ff8a3d,0 0 0 3px #ffd23f55;margin-bottom:3px;animation:fl .4s steps(2) infinite}
+@keyframes fl{50%{transform:scaleX(.7) translateY(-2px)}}
+.cd.off .fl{visibility:hidden}
+.stick{width:16px;height:70px;border:3px solid var(--dark);background:repeating-linear-gradient(#fff 0 8px,var(--c) 8px 16px)}
+.cd i{font-style:normal;font-size:12px;line-height:1.15;font-weight:700;color:var(--dark);margin-top:4px;position:relative;top:24px;white-space:nowrap}
+.candles{margin-bottom:30px}
+.cheer{text-align:center;font-size:24px;font-weight:700;margin:26px 0 0;min-height:36px}
+.field{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.field img{width:52px}
+.field input{font:inherit;font-size:18px;padding:10px;border:4px solid var(--dark);background:#fff;color:var(--dark);width:100%;min-height:48px}
+.dlg{position:fixed;inset:0;z-index:5;background:#14082acc;display:grid;place-items:center;padding:16px}
+.dlg .panel{max-width:420px;width:100%}
+.heart{position:fixed;top:-30px;z-index:6;width:24px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(30deg)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:7;background:var(--lemon);color:var(--dark);border:4px solid var(--dark);padding:8px 14px;font-weight:700}
+</style>
+<main id="app" aria-live="polite"></main>
+<div id="ov"></div>
+</div>
+<div class="ground" id="ground" aria-hidden="true"></div>
+<p class="foot">7 Ocak’ta Eskişehir’de görüşürüz ♥</p>
+
+<script>
+{
+const K='#1e0f33';
+const BASE=["................","................","................","...kkkkkkkkkk...","..kssssssssssk..",".kssssssssssssk.",".kssssssssssssk.",".ksswesssswessk.",".ksseesssseessk.",".kbbssssssssbbk.",".ksssssmmsssssk.","..kssssssssssk..","...kkkkkkkkkk...","....kcccccck....","...kcccccccck...","..kskccccccksk..","...kcccccccck...","....ksk..ksk...."];
+const HAIR={
+long:["","","....kkkkkkkk....","...khhhhhhhhk...","..khhHHhhhhhhk..",".khhhhhhhhhhhhk.","khh..........hhk","khh..........hhk","khh..........hhk","khh..........hhk","khh..........hhk","khhh........hhhk","khhh........hhhk","khhh........hhhk","kkk..........kkk"],
+buns:[".kkk........kkk.","khhhk......khhhk","khHhkkkkkkkkhhhk",".khhhhhhhhhhhhk.",".khhHhhhhhhhhhk.",".khhhhhhhhhhhhk.",".kh..........hk.",".kh..........hk."],
+tails:["....krk..krk....","....krrkkrrk....","...kkhhrrhhkk...","..khhhhhhhhhhk..",".khhHHhhhhhhhhk.",".khhhhhhhhhhhhk.","khh..........hhk","khh..........hhk","khh..........hhk","khh..........hhk","khhk........khhk","khhk........khhk","khhk........khhk","khhk........khhk","khhk........khhk","kkk..........kkk"],
+bob:["","","....kkkkkkkk....","...khhhhhhhhk...","..khhhhhhHHhhk..",".khhhhhhhhhhhhk.",".khhhhhh.....hk.","khh..........hhk","khh..........hhk","khh..........hhk","khhk........khhk",".kk..........kk."],
+curly:["","...kk.kk.kk.kk..","..khhkhhkhhkhhk.",".khHhhhHhhhHhhk.",".khhhhhhhhhhhhk.","khHhhhHhhhHhhhhk","khh.hh.hh.hh.hhk","kh............hk","kh............hk",".k............k."]
+};
+HAIR.band=["","","....kkkkkkkk....","...krrrrrrrrk...","..khhHHhhhhhhk..",".khhhhhhhhhhhhk.","khhhhh.....hhhhk","khh..........hhk","khh..........hhk","khh..........hhk","khh..........hhk","khhh........hhhk","khhh........hhhk","khhh........hhhk","khkh........hkhk"];
+HAIR.part=["","","....kkkkkkkk....","...khhhkkhhhk...","..khhhhkkhhhhk..",".khHhhh..hhhHhk.",".khhh......hrrk.","khh..........hhk","khh..........hhk","khh..........hhk","khh..........hhk","khhh........hhhk","khhh........hhhk","khhh........hhhk","khhh........hhhk","khhh........hhhk","kkkk........kkkk"];
+const GL=["","","","","","","","...gweg..gweg...","...gleggggleg...","...gggg..gggg..."];
+const P=[
+{name:'Hilo',hair:'buns',h:'#24160f',H:'#4a3226',s:'#e9b58e',c:'#ff7eb6',bd:'7 Haziran'},
+{name:'Niho',hair:'band',h:'#8a5a3a',H:'#b98258',r:'#ff7eb6',c:'#6fdc8c',bd:'9 Aralık'},
+{name:'İrmo',hair:'part',h:'#9a6a45',H:'#c9935f',r:'#ffd23f',c:'#9b7bff',bd:'5 Haziran'},
+{name:'Selo',hair:'tails',h:'#ffa63a',H:'#ffd27a',r:'#ff4f6d',c:'#4fa3ff',bd:'25 Haziran'},
+{name:'Ardamcık',hair:'curly',h:'#7a5034',H:'#a8744c',c:'#ffd23f',glasses:1,bd:'26 Ocak'}];
+const SL=['#ff9ccf','#9ff0c0','#c9b2ff','#ffe58a','#9fd4ff'];
+const HINTS=['Onu tek bir renkle anlatsan hangisi olurdu? Dilimin ana rengi o olsun.','Aklına gelen ilk ortak anınız ne? O anı dilimin içine sakla.','En sevdiği tat ne? Bilmiyorsan çaktırmadan öğren.','Onu bir şarkıyla anlatsan? Dilime o şarkının adını ver.','Sadece ikinizin bildiği bir şey var mı? Süslemede küçük bir ipucu bırak.','Onun hep söylediği bir laf var mı? Dilimin üstüne yaz.','Onu bir mevsime benzetsen? Süslemeyi o mevsimden seç.','Eskişehir’de onunla en çok nereye giderdiniz? Dilime oradan bir şey kat.'];
+
+const draw=(map,cols)=>{const h=map.length,w=map[0].length,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');map.forEach((r,y)=>[...r].forEach((ch,i)=>{const c=cols[ch];if(c){x.fillStyle=c;x.fillRect(i,y,1,1)}}));return cv.toDataURL()};
+const SPR=P.map(p=>{const g=BASE.map(r=>[...r]),lay=m=>m.forEach((r,y)=>[...r].forEach((ch,i)=>{if(ch!=='.')g[y][i]=ch}));lay(HAIR[p.hair]);if(p.glasses)lay(GL);return draw(g.map(r=>r.join('')),{k:K,g:'#2a1a4a',l:'#d6ecff',s:p.s||'#ffd9c2',e:K,w:'#fff',b:'#ff9eb8',m:'#b23a62',c:p.c,h:p.h,H:p.H,r:p.r||p.h})});
+const HEART=draw([".hh.hh.","hHhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."],{h:'#ff5c9a',H:'#fff'});
+const HEART0=draw([".hh.hh.","hhhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."],{h:'#5b3f86'});
+const CLOUD=draw(["......pppp..........","....ppPPPPpp..pppp..","...pPPPPPPPPppPPPPp.","..pPPPPPPPPPPPPPPPPp",".ppPPPPPPPPPPPPPPPPp","pbbbPPPPbbbPPPPPbbbp","pbbbbbbbbbbbbbbbbbbp",".pppppppppppppppppp."],{p:'#5b4fd0',P:'#ff9ccf',b:'#7c78ee'});
+
+// bunting + ground
+{const pen=["kkkkkkkkkkkkkk",".kwccccccck...",".kcccccccck...","..kcccccck....","..kcccccck....","...kcccck.....","...kcccck.....","....kcck......",".....kk......."];
+const cols=['#ffe58a','#9fd4ff','#ff9ccf','#9ff0c0','#ffb873'];const cv=document.createElement('canvas');cv.width=70;cv.height=9;const x=cv.getContext('2d');
+cols.forEach((c,n)=>pen.forEach((r,y)=>[...r].forEach((ch,i)=>{const m={k:'#4a2c1a',w:'#fff',c:c}[ch];if(m){x.fillStyle=m;x.fillRect(n*14+i,y,1,1)}})));
+document.getElementById('bunt').style.backgroundImage=`url(${cv.toDataURL()})`;
+const gr=["..g.....g...g...",".gGg...gGg.gGg..","gGGGggGGGGgGGGgg","GGGGGGGGGGGGGGGG","GGlGGGGGGlGGGGGG","GGGGGGGGGGGGGlGG","dddddddddddddddd","dDddddDddddddDdd","ddddDdddddDddddd","dddddddddddddddd"];
+document.getElementById('ground').style.backgroundImage=`url(${draw(gr,{g:'#9ff07a',G:'#4fbf4a',l:'#7fe06a',d:'#8a5a32',D:'#6b4426'})})`;}
+
+// title
+const cols=['#ff9ccf','#9ff0c0','#ffe58a','#c9b2ff','#9fd4ff','#ffb873'];
+const tl=(s,o)=>[...s].map((c,i)=>`<span class="lt" style="background:${cols[(i+o)%6]}">${c}</span>`).join('');
+document.getElementById('t1').innerHTML=tl('PASTA',0);document.getElementById('t2').innerHTML=tl('KURASI',2);
+
+// sky
+const sky=document.getElementById('sky'),sx=sky.getContext('2d');let cImg=new Image();cImg.src=CLOUD;let tick=0;
+function paintSky(){const S=4,w=Math.ceil(innerWidth/S),h=Math.ceil(innerHeight/S);if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
+sx.fillStyle='#2a1050';sx.fillRect(0,0,w,h);sx.fillStyle='#3a1a68';const hz=Math.round(h*.55);
+for(let i=-10;i<=10;i++){const x0=w/2+i*6,x1=w/2+i*w/5;for(let t=0;t<=1;t+=1/(h-hz)){sx.fillRect(Math.round(x0+(x1-x0)*t),Math.round(hz+(h-hz)*t),1,1)}}
+for(let y=hz,g=2;y<h;y+=g,g+=1)sx.fillRect(0,Math.round(y),w,1);
+for(let i=0;i<26;i++){const r=Math.abs(Math.sin(i*91.7)),q=Math.abs(Math.sin(i*37.3));const x=Math.floor(r*w),y=Math.floor(q*hz);const on=(i+tick)%5!==0;sx.fillStyle=i%4?'#ffe58a':'#fff';sx.fillRect(x,y,1,1);if(on&&i%3===0){sx.fillRect(x-1,y,3,1);sx.fillRect(x,y-1,1,3)}}
+for(let i=0;i<40;i++){const r=Math.abs(Math.sin(i*13.7+3)),q=Math.abs(Math.sin(i*7.1+1));sx.fillStyle=['#ff9ccf','#9fd4ff','#ffe58a','#9ff0c0'][i%4];sx.fillRect(Math.floor(r*w),Math.floor(q*h),1,1)}
+if(cImg.complete){[[.05,.12],[.62,.3],[.15,.72],[.7,.82]].forEach(([a,b],i)=>sx.drawImage(cImg,Math.round(a*w+(tick%2&&i%2?1:0)),Math.round(b*h)))}}
+cImg.onload=paintSky;addEventListener('resize',paintSky);setInterval(()=>{tick++;paintSky()},700);
+
+// Firebase ayarı (Firebase konsolundaki firebaseConfig)
+const FIREBASE={apiKey:"AIzaSyBb_UZcJVLt4BQYK8LHubbcC_REC6QR87w",authDomain:"pasta-kurasi.firebaseapp.com",projectId:"pasta-kurasi",storageBucket:"pasta-kurasi.firebasestorage.app",messagingSenderId:"548081919383",appId:"1:548081919383:web:3c10d7dd9c4648335590d2"};
+
+// state
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const derange=()=>{let p;do{p=[0,1,2,3,4];for(let i=4;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}}while(p.some((v,i)=>v===i));return p};
+const NAMES=P.map(p=>p.name);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LK='pastaKurasi.v3',MK='pastaKurasi.me',tab=Math.random().toString(36).slice(2);
+let S={perm:null,round:null,slice:[-1,-1,-1,-1,-1],drawn:[0,0,0,0,0],screen:'start',cur:-1,peek:0,candles:ls.get('pastaKurasi.candles')||[1,1,1,1,1]};
+let F=null,online=false,owner=false,busy=false,loaded=false,nodb=false,waitNote='',raw=[],stOk=false,drOk=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=i=>esc(NAMES[i]);
+const genRaw=n=>{const l=n.toLocaleLowerCase('tr'),v=[...l].reverse().find(c=>'aeıioöuü'.includes(c))||'e';const x={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'}[v];return n+'’'+('aeıioöuü'.includes(l.slice(-1))?'n':'')+x+'n'};
+const gen=i=>esc(genRaw(NAMES[i]));
+const img=(i,c='px')=>`<img class="${c}" src="${SPR[i]}" alt="">`;
+const count=()=>S.drawn.filter(Boolean).length,allDone=()=>count()===5;
+const mine=()=>{const m=ls.get(MK);return m&&m.round===S.round?m.i:-1};
+const hud=()=>`<div class="hud"><span>ÇEKİLEN <span class="num">${count()}/5</span></span><span class="hearts">${S.drawn.map(d=>`<img class="px" src="${d?HEART:HEART0}" alt="">`).join('')}</span></div>`;
+const parade=f=>`<div class="parade">${P.map((p,i)=>f(i)?`<figure>${img(i)}<figcaption>${nm(i)}<small>${p.bd}</small></figcaption></figure>`:'').join('')}</div>`;
+const countdown=()=>{const n=new Date(),t=new Date(2027,0,7),d=Math.round((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return d>0?`Buluşmaya <span class="num">${d}</span> gün kaldı · 7 Ocak, Eskişehir`:d===0?'Bugün buluşma günü! ♥':'Buluşma 7 Ocak’taydı ♥'};
+const saveLocal=()=>{if(!online)ls.set(LK,{perm:S.perm,round:S.round,slice:S.slice,drawn:S.drawn})};
+
+const V={
+wait:()=>`<section class="panel" style="text-align:center"><h2>Pasta hazırlanıyor…</h2><p>${waitNote||'Kura yükleniyor, bir saniye.'}</p>${nodb?'<button class="btn alt" data-a="local">Tek telefonla oyna</button>':''}</section>`,
+start:()=>`${hud()}<section class="panel"><h2>Kim kimin dilimini yapıyor?</h2><p>Beş dilim, beş diva. Kurada kim çıkarsa onun dilimini sen hazırlayacaksın.</p>
+<div class="count">${countdown()}</div><p class="ready">Are you ready?</p>${parade(()=>1)}
+${S.perm?`<button class="btn" data-a="go">${allDone()?'Sonuçlara git':'Hazırım!'}</button>`:'<button class="btn" data-a="newround">Kurayı başlat</button>'}
+${mine()>=0&&!allDone()?`<button class="btn alt" data-a="peek" data-i="${mine()}">Sonucuma tekrar bak</button>`:''}</section>
+${waitNote?`<p class="note">${esc(waitNote)}</p>`:''}`,
+pick:()=>`${hud()}<section class="panel"><h2>Sen kimsin?</h2><p>Kendi karakterine dokun. Çekenler bir daha çekemez.</p>
+<div class="grid">${P.map((p,i)=>`<button class="card${S.drawn[i]?' done':''}" data-a="${S.drawn[i]?'peek':'pick'}" data-i="${i}">${img(i)}<b>${nm(i)}</b><small class="bdx">${p.bd}</small><small>${S.drawn[i]?'çekti ✓':'hazır'}</small></button>`).join('')}</div></section>
+<button class="link" data-a="home">Ana ekrana dön</button>`,
+cake:()=>`${hud()}<section class="panel"><h2>${nm(S.cur)}, bir dilim seç!</h2><p>Her dilimin içinde bir isim saklı. Bulanık dilimler alınmış.</p>
+<div class="cakebox"><canvas id="cake" width="64" height="68" role="button" aria-label="Pasta, dilim seçmek için dokun"></canvas></div></section>
+<button class="link" data-a="back">Ben değilim, geri dön</button>`,
+reveal:()=>{const t=S.perm[S.cur];return `<section class="panel reveal"><p class="big">${nm(S.cur)}, senin dilimin…</p>
+<div class="fly"><div class="trail" style="background:linear-gradient(90deg,#0000,${P[t].c} 40%,${P[t].c});box-shadow:0 -10px 0 ${P[t].c}55,0 10px 0 ${P[t].c}55"></div>${img(t)}</div>
+<p class="who">${gen(t)} dilimi!</p><p class="bdl">Doğum günü: ${P[t].bd}</p>
+<div class="hint"><b>İpucu</b>${gen(t)} rengi sence ne gibi bir şey olsun?</div>
+<div class="hint"><b>Bir de…</b>Ona hediyen ne olur?</div>
+<button class="btn y" data-a="hide">Gördüm, gizle</button></section>`},
+pass:()=>`<section class="panel" style="text-align:center"><h2>Gizlendi!</h2>
+${allDone()?'<p>Son kişi de çekti!</p><button class="btn m" data-a="go">Sonuçlara git</button>':online?`<p>Sıra sıradakinde. Henüz çekmeyenlere linki hatırlat:</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="home">Ana ekrana dön</button>`:`<p>Telefonu sıradakine ver.</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="pick2">Sıradaki gelsin</button>`}</section>`,
+done:()=>`${hud()}<section class="panel" style="text-align:center"><h2>Herkes çekti!</h2><p>Bakalım kime kim çıkmış?</p>${parade(()=>1)}
+<button class="btn m" data-a="final">Kim kimi yapıyor? Gör</button><button class="btn alt" data-a="pick2">Kendi sonucuma tekrar bak</button></section>
+${owner||!online?'<button class="link" data-a="reset">Kurayı baştan çek</button>':''}`,
+final:()=>`<section class="panel"><h2>Kim kimi yapıyor?</h2><p>Pasta birleşti, işte eşleşmeler:</p>
+<div class="pairs">${P.map((p,d)=>{const t=S.perm[d],s=S.slice.indexOf(d);return `<div class="pair">${img(d)}<b aria-hidden="true">→</b>${img(t)}<span><span class="chip" style="background:${SL[s>=0?s:0]}"></span>${nm(d)}, ${gen(t)} dilimini yapıyor</span></div>`}).join('')}</div></section>
+<section class="panel"><h2>Gecikmiş doğum günleri</h2><p>Kutlayamadığımız her doğum günü için bir mum. Dokun ve üfle!</p>
+<div class="candles">${P.map((p,i)=>`<button class="cd${S.candles[i]?'':' off'}" data-a="candle" data-i="${i}" style="--c:${p.c}" aria-label="${nm(i)} mumu"><span class="fl"></span><span class="stick"></span><i>${nm(i)}<br>${p.bd}</i></button>`).join('')}</div>
+<p class="cheer" id="cheer">${S.candles.some(Boolean)?'':'İyi ki varsınız! ♥'}</p></section>
+${owner||!online?'<button class="link" data-a="reset">Kurayı baştan çek</button>':''}`
+};
+
+const app=document.getElementById('app'),ov=document.getElementById('ov');
+function render(){app.innerHTML=(loaded?V[S.screen]:V.wait)();if(loaded&&S.screen==='cake')paintCake(-1)}
+const go=s=>{S.screen=s;render();scrollTo({top:0})};
+
+// cake
+function paintCake(flash){const cv=document.getElementById('cake');if(!cv)return;const x=cv.getContext('2d');x.clearRect(0,0,64,68);const R=29,c=31.5,seg=Math.PI*2/5;
+const hs=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+for(let y=0;y<68;y++)for(let i=0;i<64;i++){const dx=i-c,dy=y-c,d=Math.hypot(dx,dy);let col=null;
+if(d<=R+1.2){const a=(Math.atan2(dy,dx)+Math.PI/2+Math.PI*2)%(Math.PI*2),s=Math.floor(a/seg),off=a-s*seg,bd=Math.min(off,seg-off)*d,taken=S.slice[s]>=0;
+if(d>R-.2)col=K;else if(bd<.8&&d>3.6)col=K;else if(d<3.6)col=dx+dy<-1?'#ffc2d4':'#ff3d6e';
+else if(s===flash)col='#fff';
+else if(taken){const q=(Math.floor(i/2)+Math.floor(y/2))%2,h=hs(Math.floor(i/3),Math.floor(y/3));col=h<.3?'#9a8bb3':q?'#7b6a96':'#6b5a86'}
+else if(d>R-3)col=Math.round(a*R/1.6)%2?'#fff4fb':'#ffd6ea';
+else{const h=hs(i,y);col=h<.07?['#fff','#ffd23f','#4fa3ff','#ff4f6d','#6fdc8c'][Math.floor(h*70)%5]:SL[s]}}
+else if(Math.hypot(dx,y-3-c)<=R+1.2)col='#14082a';
+if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}}}
+
+async function claim(i,s){
+if(!online){S.slice[s]=i;S.drawn[i]=1;saveLocal();return true}
+try{await F.runTransaction(F.fs,async t=>{const dr=F.doc(F.fs,'draws',String(i)),sr=F.doc(F.fs,'slices',String(s));const a=await t.get(dr),b=await t.get(sr);if(a.exists())throw{k:'drawn'};if(b.exists())throw{k:'slice'};t.set(dr,{slice:s,round:S.round});t.set(sr,{i:i,round:S.round})});return true}
+catch(e){toast(e&&e.k==='drawn'?NAMES[i]+' zaten çekmiş!':e&&e.k==='slice'?'Bu dilim az önce alındı!':'Bağlantı sorunu, tekrar dene.');return false}}
+
+async function tapCake(e){if(busy)return;const cv=e.target,r=cv.getBoundingClientRect(),i=(e.clientX-r.left)/r.width*64,y=(e.clientY-r.top)/r.height*68,dx=i-31.5,dy=y-31.5,d=Math.hypot(dx,dy);
+if(d>29||d<3.6)return;const a=(Math.atan2(dy,dx)+Math.PI/2+Math.PI*2)%(Math.PI*2),s=Math.floor(a/(Math.PI*2/5));
+if(S.slice[s]>=0)return toast('Bu dilim alınmış!');if(S.drawn[S.cur])return toast(NAMES[S.cur]+' zaten çekmiş!');
+busy=true;const me=S.cur;const ok=await claim(me,s);
+if(!ok){busy=false;render();return}
+ls.set(MK,{round:S.round,i:me});S.slice[s]=me;S.drawn[me]=1;
+let n=0;const f=setInterval(()=>{paintCake(n%2?-1:s);if(++n>5){clearInterval(f);busy=false;go('reveal')}},120)}
+
+async function newRound(){const perm=derange(),round=Date.now().toString(36);
+if(online){try{await F.setDoc(F.doc(F.fs,'kura','state'),{perm:perm,round:round})}catch(e){toast('Kura zaten başlatılmış olabilir, sayfayı yenile.')}}
+else{S.perm=perm;S.round=round;S.slice=[-1,-1,-1,-1,-1];S.drawn=[0,0,0,0,0];saveLocal();go('start')}}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function dialog(html){ov.innerHTML=`<div class="dlg"><section class="panel">${html}</section></div>`}
+function hearts(){for(let k=0;k<26;k++){const h=document.createElement('img');h.src=HEART;h.className='heart px';h.style.left=Math.random()*96+'vw';h.style.animationDuration=(2.2+Math.random()*2)+'s';h.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),5200)}}
+
+document.addEventListener('click',e=>{if(e.target.id==='cake')return tapCake(e);const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+if(a==='go')go(allDone()?'done':'pick');
+else if(a==='home'){ov.innerHTML='';go('start')}
+else if(a==='pick'){S.cur=i;go('cake')}
+else if(a==='back')go('pick');
+else if(a==='hide'){const p=S.peek;S.cur=-1;S.peek=0;go(p?(allDone()?'done':'start'):'pass')}
+else if(a==='pick2')go('pick');
+else if(a==='peek'){S.cur=i;dialog(`<h2>${nm(i)}, sen misin?</h2><p>Sonucunu tekrar göreceksin. Başkası değilsen bakma!</p><button class="btn y" data-a="peekyes">Evet, göster</button><button class="btn alt" data-a="no">Vazgeç</button>`)}
+else if(a==='peekyes'){ov.innerHTML='';S.peek=1;go('reveal')}
+else if(a==='no')ov.innerHTML='';
+else if(a==='final')go('final');
+else if(a==='newround')newRound();
+else if(a==='local')useLocal();
+else if(a==='reset')dialog(`<h2>Baştan mı?</h2><p>Herkesin sonucu silinip kura yeniden çekilecek.</p><button class="btn" data-a="resetyes">Evet, baştan çek</button><button class="btn alt" data-a="no">Vazgeç</button>`);
+else if(a==='resetyes'){ov.innerHTML='';newRound()}
+else if(a==='candle'&&S.candles[i]){S.candles[i]=0;b.classList.add('off');ls.set('pastaKurasi.candles',S.candles);if(!S.candles.some(Boolean)){document.getElementById('cheer').textContent='İyi ki varsınız! ♥';hearts()}}
+});
+
+function useLocal(){online=false;nodb=false;waitNote='';const L=ls.get(LK);if(L&&L.perm&&L.perm.length===5){Object.assign(S,L)}else{S.perm=derange();S.round=Date.now().toString(36);saveLocal()}loaded=true;S.screen='start';render()}
+function sync(){if(!stOk||!drOk)return;const sl=[-1,-1,-1,-1,-1],dr=[0,0,0,0,0];
+raw.forEach(x=>{const d=x.data()||{},i=+x.id;if(i>=0&&i<5&&d.round===S.round&&d.slice>=0&&d.slice<5){sl[d.slice]=i;dr[i]=1}});
+if(busy){return}S.slice=sl;S.drawn=dr;const first=!loaded;loaded=true;waitNote='';
+if(!S.perm&&S.screen!=='start')S.screen='start';
+if(first||['start','pick','cake','pass','done','final'].includes(S.screen))render()}
+
+async function boot(){render();
+if(!FIREBASE){useLocal();return}
+const slow=setTimeout(()=>{if(!loaded){waitNote='Bağlantı biraz yavaş, bekliyoruz…';render()}},10000);
+try{const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),Fs=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');F=Object.assign({},Fs,{fs:Fs.getFirestore(A.initializeApp(FIREBASE))})}
+catch(e){clearTimeout(slow);nodb=true;waitNote='Ortak kuraya bağlanılamadı. İnternetini kontrol edip sayfayı yenile.';render();return}
+online=true;const lost=()=>{waitNote='Bağlantı koptu. Sayfayı yenile.';render()};
+F.onSnapshot(F.doc(F.fs,'kura','state'),s=>{const d=s.exists()?s.data():null;S.perm=d&&Array.isArray(d.perm)&&d.perm.length===5?d.perm.slice():null;S.round=d&&d.round||null;stOk=true;clearTimeout(slow);sync()},lost);
+F.onSnapshot(F.collection(F.fs,'draws'),q=>{raw=q.docs;drOk=true;sync()},lost)}
+
+window.claude?.hot?.snapshot?.(()=>({screen:S.screen,cur:S.cur,peek:S.peek}));
+const restore=d=>{if(d&&d.screen&&V[d.screen]&&d.screen!=='cake'){S.screen=d.screen;S.cur=d.cur??-1;S.peek=d.peek|0}boot()};
+window.claude?.hot?.ready?window.claude.hot.ready(restore):restore(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
