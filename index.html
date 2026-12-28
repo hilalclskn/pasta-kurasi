@@ -179,6 +179,9 @@ cImg.onload=paintSky;addEventListener('resize',paintSky);setInterval(()=>{tick++
 // Firebase ayarı (Firebase konsolundaki firebaseConfig)
 const FIREBASE={apiKey:"AIzaSyBb_UZcJVLt4BQYK8LHubbcC_REC6QR87w",authDomain:"pasta-kurasi.firebaseapp.com",projectId:"pasta-kurasi",storageBucket:"pasta-kurasi.firebasestorage.app",messagingSenderId:"548081919383",appId:"1:548081919383:web:3c10d7dd9c4648335590d2"};
 
+// Kurayı sıfırlamak için bu numarayı bir artır
+const SEASON='2';
+
 // state
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const derange=()=>{let p;do{p=[0,1,2,3,4];for(let i=4;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}}while(p.some((v,i)=>v===i));return p};
@@ -248,7 +251,7 @@ if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}}}
 
 async function claim(i,s){
 if(!online){S.slice[s]=i;S.drawn[i]=1;saveLocal();return true}
-try{await F.runTransaction(F.fs,async t=>{const dr=F.doc(F.fs,'draws',String(i)),sr=F.doc(F.fs,'slices',String(s));const a=await t.get(dr),b=await t.get(sr);if(a.exists())throw{k:'drawn'};if(b.exists())throw{k:'slice'};t.set(dr,{slice:s,round:S.round});t.set(sr,{i:i,round:S.round})});return true}
+try{await F.runTransaction(F.fs,async t=>{const dr=F.doc(F.fs,'s',SEASON,'draws',String(i)),sr=F.doc(F.fs,'s',SEASON,'slices',String(s));const a=await t.get(dr),b=await t.get(sr);if(a.exists())throw{k:'drawn'};if(b.exists())throw{k:'slice'};t.set(dr,{slice:s,round:S.round});t.set(sr,{i:i,round:S.round})});return true}
 catch(e){toast(e&&e.k==='drawn'?NAMES[i]+' zaten çekmiş!':e&&e.k==='slice'?'Bu dilim az önce alındı!':'Bağlantı sorunu, tekrar dene.');return false}}
 
 async function tapCake(e){if(busy)return;const cv=e.target,r=cv.getBoundingClientRect(),i=(e.clientX-r.left)/r.width*64,y=(e.clientY-r.top)/r.height*68,dx=i-31.5,dy=y-31.5,d=Math.hypot(dx,dy);
@@ -260,7 +263,7 @@ ls.set(MK,{round:S.round,i:me});S.slice[s]=me;S.drawn[me]=1;
 let n=0;const f=setInterval(()=>{paintCake(n%2?-1:s);if(++n>5){clearInterval(f);busy=false;go('reveal')}},120)}
 
 async function newRound(){const perm=derange(),round=Date.now().toString(36);
-if(online){try{await F.setDoc(F.doc(F.fs,'kura','state'),{perm:perm,round:round})}catch(e){toast('Kura zaten başlatılmış olabilir, sayfayı yenile.')}}
+if(online){try{await F.setDoc(F.doc(F.fs,'s',SEASON,'kura','state'),{perm:perm,round:round})}catch(e){toast('Kura zaten başlatılmış olabilir, sayfayı yenile.')}}
 else{S.perm=perm;S.round=round;S.slice=[-1,-1,-1,-1,-1];S.drawn=[0,0,0,0,0];saveLocal();go('start')}}
 
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -298,8 +301,8 @@ const slow=setTimeout(()=>{if(!loaded){waitNote='Bağlantı biraz yavaş, bekliy
 try{const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),Fs=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');F=Object.assign({},Fs,{fs:Fs.getFirestore(A.initializeApp(FIREBASE))})}
 catch(e){clearTimeout(slow);nodb=true;waitNote='Ortak kuraya bağlanılamadı. İnternetini kontrol edip sayfayı yenile.';render();return}
 online=true;const lost=()=>{waitNote='Bağlantı koptu. Sayfayı yenile.';render()};
-F.onSnapshot(F.doc(F.fs,'kura','state'),s=>{const d=s.exists()?s.data():null;S.perm=d&&Array.isArray(d.perm)&&d.perm.length===5?d.perm.slice():null;S.round=d&&d.round||null;stOk=true;clearTimeout(slow);sync()},lost);
-F.onSnapshot(F.collection(F.fs,'draws'),q=>{raw=q.docs;drOk=true;sync()},lost)}
+F.onSnapshot(F.doc(F.fs,'s',SEASON,'kura','state'),s=>{const d=s.exists()?s.data():null;S.perm=d&&Array.isArray(d.perm)&&d.perm.length===5?d.perm.slice():null;S.round=d&&d.round||null;stOk=true;clearTimeout(slow);sync()},lost);
+F.onSnapshot(F.collection(F.fs,'s',SEASON,'draws'),q=>{raw=q.docs;drOk=true;sync()},lost)}
 
 window.claude?.hot?.snapshot?.(()=>({screen:S.screen,cur:S.cur,peek:S.peek}));
 const restore=d=>{if(d&&d.screen&&V[d.screen]&&d.screen!=='cake'){S.screen=d.screen;S.cur=d.cur??-1;S.peek=d.peek|0}boot()};
