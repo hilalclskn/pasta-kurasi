@@ -203,7 +203,7 @@ const V={
 wait:()=>`<section class="panel" style="text-align:center"><h2>Pasta hazırlanıyor…</h2><p>${waitNote||'Kura yükleniyor, bir saniye.'}</p>${nodb?'<button class="btn alt" data-a="local">Tek telefonla oyna</button>':''}</section>`,
 start:()=>`${hud()}<section class="panel"><h2>Kim kimin dilimini yapıyor?</h2><p>Beş dilim, beş diva. Kurada kim çıkarsa onun dilimini sen hazırlayacaksın.</p>
 <div class="count">${countdown()}</div><p class="ready">Are you ready?</p>${parade(()=>1)}
-${S.perm?`<button class="btn" data-a="go">${allDone()?'Sonuçlara git':'Hazırım!'}</button>`:'<button class="btn" data-a="newround">Kurayı başlat</button>'}
+${S.perm?`<button class="btn" data-a="go">${allDone()?'Devam':'Hazırım!'}</button>`:'<button class="btn" data-a="newround">Kurayı başlat</button>'}
 ${mine()>=0&&!allDone()?`<button class="btn alt" data-a="peek" data-i="${mine()}">Sonucuma tekrar bak</button>`:''}</section>
 ${waitNote?`<p class="note">${esc(waitNote)}</p>`:''}`,
 pick:()=>`${hud()}<section class="panel"><h2>Sen kimsin?</h2><p>Kendi karakterine dokun. Çekenler bir daha çekemez.</p>
@@ -217,18 +217,16 @@ reveal:()=>{const t=S.perm[S.cur];return `<section class="panel reveal"><p class
 <p class="who">${gen(t)} dilimi!</p><p class="bdl">Doğum günü: ${P[t].bd}</p>
 <div class="hint"><b>İpucu</b>${gen(t)} rengi sence ne gibi bir şey olsun?</div>
 <div class="hint"><b>Bir de…</b>Ona hediyen ne olur?</div>
-<button class="btn y" data-a="hide">Gördüm, gizle</button></section>`},
+<p class="bdl">Sakın kimseye söyleme, 7 Ocak’a kadar sır!</p><button class="btn y" data-a="hide">Gördüm, gizle</button></section>`},
 pass:()=>`<section class="panel" style="text-align:center"><h2>Gizlendi!</h2>
-${allDone()?'<p>Son kişi de çekti!</p><button class="btn m" data-a="go">Sonuçlara git</button>':online?`<p>Sıra sıradakinde. Henüz çekmeyenlere linki hatırlat:</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="home">Ana ekrana dön</button>`:`<p>Telefonu sıradakine ver.</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="pick2">Sıradaki gelsin</button>`}</section>`,
-done:()=>`${hud()}<section class="panel" style="text-align:center"><h2>Herkes çekti!</h2><p>Bakalım kime kim çıkmış?</p>${parade(()=>1)}
-<button class="btn m" data-a="final">Kim kimi yapıyor? Gör</button><button class="btn alt" data-a="pick2">Kendi sonucuma tekrar bak</button></section>
-${owner||!online?'<button class="link" data-a="reset">Kurayı baştan çek</button>':''}`,
-final:()=>`<section class="panel"><h2>Kim kimi yapıyor?</h2><p>Pasta birleşti, işte eşleşmeler:</p>
-<div class="pairs">${P.map((p,d)=>{const t=S.perm[d],s=S.slice.indexOf(d);return `<div class="pair">${img(d)}<b aria-hidden="true">→</b>${img(t)}<span><span class="chip" style="background:${SL[s>=0?s:0]}"></span>${nm(d)}, ${gen(t)} dilimini yapıyor</span></div>`}).join('')}</div></section>
+${allDone()?'<p>Son kişi de çekti!</p><button class="btn m" data-a="go">Devam</button>':online?`<p>Sıra sıradakinde. Henüz çekmeyenlere linki hatırlat:</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="home">Ana ekrana dön</button>`:`<p>Telefonu sıradakine ver.</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="pick2">Sıradaki gelsin</button>`}</section>`,
+done:()=>`${hud()}<section class="panel" style="text-align:center"><h2>Herkes çekti!</h2><p>Sonuçlar 7 Ocak’ta pastalarla birlikte açılacak. O güne kadar kimseye söyleme!</p>${parade(()=>1)}
+<button class="btn alt" data-a="pick2">Kendi sonucuma tekrar bak</button></section>
 <section class="panel"><h2>Gecikmiş doğum günleri</h2><p>Kutlayamadığımız her doğum günü için bir mum. Dokun ve üfle!</p>
 <div class="candles">${P.map((p,i)=>`<button class="cd${S.candles[i]?'':' off'}" data-a="candle" data-i="${i}" style="--c:${p.c}" aria-label="${nm(i)} mumu"><span class="fl"></span><span class="stick"></span><i>${nm(i)}<br>${p.bd}</i></button>`).join('')}</div>
 <p class="cheer" id="cheer">${S.candles.some(Boolean)?'':'İyi ki varsınız! ♥'}</p></section>
 ${owner||!online?'<button class="link" data-a="reset">Kurayı baştan çek</button>':''}`
+
 };
 
 const app=document.getElementById('app'),ov=document.getElementById('ov');
