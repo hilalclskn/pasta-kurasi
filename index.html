@@ -224,7 +224,7 @@ reveal:()=>{const t=S.perm[S.cur];return `<section class="panel reveal"><p class
 pass:()=>`<section class="panel" style="text-align:center"><h2>Gizlendi!</h2>
 ${allDone()?'<p>Son kişi de çekti!</p><button class="btn m" data-a="go">Devam</button>':online?`<p>Sıra sıradakinde. Henüz çekmeyenlere linki hatırlat:</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="home">Ana ekrana dön</button>`:`<p>Telefonu sıradakine ver.</p>${parade(i=>!S.drawn[i])}<button class="btn" data-a="pick2">Sıradaki gelsin</button>`}</section>`,
 done:()=>`${hud()}<section class="panel" style="text-align:center"><h2>Herkes çekti!</h2><p>Sonuçlar 7 Ocak’ta pastalarla birlikte açılacak. O güne kadar kimseye söyleme!</p>${parade(()=>1)}
-<button class="btn alt" data-a="pick2">Kendi sonucuma tekrar bak</button></section>
+${mine()>=0?`<button class="btn alt" data-a="peek" data-i="${mine()}">Kendi sonucuma tekrar bak</button>`:''}</section>
 <section class="panel"><h2>Gecikmiş doğum günleri</h2><p>Kutlayamadığımız her doğum günü için bir mum. Dokun ve üfle!</p>
 <div class="candles">${P.map((p,i)=>`<button class="cd${S.candles[i]?'':' off'}" data-a="candle" data-i="${i}" style="--c:${p.c}" aria-label="${nm(i)} mumu"><span class="fl"></span><span class="stick"></span><i>${nm(i)}<br>${p.bd}</i></button>`).join('')}</div>
 <p class="cheer" id="cheer">${S.candles.some(Boolean)?'':'İyi ki varsınız! ♥'}</p></section>
@@ -277,7 +277,7 @@ else if(a==='pick'){S.cur=i;go('cake')}
 else if(a==='back')go('pick');
 else if(a==='hide'){const p=S.peek;S.cur=-1;S.peek=0;go(p?(allDone()?'done':'start'):'pass')}
 else if(a==='pick2')go('pick');
-else if(a==='peek'){S.cur=i;dialog(`<h2>${nm(i)}, sen misin?</h2><p>Sonucunu tekrar göreceksin. Başkası değilsen bakma!</p><button class="btn y" data-a="peekyes">Evet, göster</button><button class="btn alt" data-a="no">Vazgeç</button>`)}
+else if(a==='peek'){if(i!==mine())return toast(NAMES[i]+' kurasını çekti. Sonucunu sadece kendi telefonundan görebilir.');S.cur=i;S.peek=1;go('reveal')}
 else if(a==='peekyes'){ov.innerHTML='';S.peek=1;go('reveal')}
 else if(a==='no')ov.innerHTML='';
 else if(a==='final')go('final');
